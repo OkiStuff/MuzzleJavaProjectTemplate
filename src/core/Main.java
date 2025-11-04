@@ -14,10 +14,11 @@ import java.awt.*;
 
 public class Main extends Application
 {
+	private static final String APPLICATION_NAME = "Muzzle Project Template";
 	private static final boolean ATTACH_RENDERDOC_ON_DEBUG = true;
 	private static final boolean FORCE_WINDOWED = true;
 	private static final boolean RELEASE_BUILD = false;
-
+	
 	static
 	{
 		if (Debugger.isDebuggerAttached() && ATTACH_RENDERDOC_ON_DEBUG)
@@ -124,6 +125,6 @@ public class Main extends Application
 			flags |= Applet.APPLET_FLAG_FULLSCREEN;
 		}
 
-		return new Main("Muzzle Project Template (" + width + "x" + height + ")", width, height, flags);
+		return new Main(APPLICATION_NAME + " (" + width + "x" + height + ")", width, height, flags);
 	}
 }

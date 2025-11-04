@@ -6,11 +6,14 @@ import engine.*;
 import utils.muzzle.Scene;
 import utils.muzzle.SceneManager;
 
+import java.util.Arrays;
+
 public class Game extends Scene
 {
-	// Purely for tech demo, please remove and use debug mode and renderdoc for more accurate FPS readings:
-	private double totalDeltaTime;
-	private long frames;
+	private static final int FPS_FRAMES = 512;
+	private double[] deltaTimes;
+	private double deltaTimeAverage;
+	private int frames;
 	
 	public Game(int id)
 	{
@@ -20,6 +23,7 @@ public class Game extends Scene
 	@Override
 	public void init(Applet applet, SceneManager manager)
 	{
+		this.deltaTimes = new double[FPS_FRAMES];
 	}
 	
 	@Override
@@ -27,21 +31,13 @@ public class Game extends Scene
 	{
 		Engine.update(applet, manager);
 
-		// Purely for tech demo, please remove and use debug mode and renderdoc for more accurate FPS readings:
-		totalDeltaTime += applet.getDeltaTime();
-		frames++;
-
-		// Purely for tech demo, please remove and use debug mode and renderdoc for more accurate FPS readings:
-		if (Math.abs(Double.MAX_VALUE - totalDeltaTime) <= 1.5f)
+		this.deltaTimes[this.frames++] = applet.getDeltaTime();
+		if (this.frames == FPS_FRAMES)
 		{
-			totalDeltaTime = 0d;
+			this.frames = 0;
 		}
-
-		// Purely for tech demo, please remove and use debug mode and renderdoc for more accurate FPS readings:
-		if (Math.abs(Integer.MAX_VALUE - frames) <= 1)
-		{
-			frames = 1;
-		}
+		
+		this.deltaTimeAverage = Arrays.stream(this.deltaTimes).sum();
 	}
 
 	@Override
@@ -49,9 +45,7 @@ public class Game extends Scene
 	{
 		Drawing.clearScreen(Tint.BLACK);
 		
-		// Purely for tech demo, please remove and use debug mode and renderdoc for more accurate FPS readings:
-		Text.draw(applet, "FPS: " + (int)(1 / (totalDeltaTime / frames)), 5, 20, 24.f, Fonts.jersey10, Tint.WHITE);
-		
+		Text.draw(applet, "FPS: " + (int)(1 / (this.deltaTimeAverage / FPS_FRAMES)), 5, 20, 24.f, Fonts.jersey10, Tint.WHITE);
         Engine.render(applet);
 	}
 }
