@@ -1,0 +1,2 @@
+# Music
+Music here should be loaded in the `Musics` class. Music here is ignored in `.gitignore` because music files are usually too big for `git`. I recommend saving them somewhere else, like Google Drive, and provide a link.

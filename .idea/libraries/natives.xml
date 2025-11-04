@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="natives">
+    <CLASSES />
+    <JAVADOC />
+    <NATIVE>
+      <root url="file://$PROJECT_DIR$/libs/natives/linux" />
+      <root url="file://$PROJECT_DIR$/libs/natives" />
+    </NATIVE>
+    <SOURCES />
+  </library>
+</component>
